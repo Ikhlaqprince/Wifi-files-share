@@ -168,7 +168,7 @@ class WiFiFileServer(private val ctx: Context, port: Int) : NanoHTTPD(port) {
             val icon = if (f.isDirectory) "📁" else fileIcon(name)
             val size = if (f.isDirectory) "-" else humanSize(f.length())
             sb.append("<tr>")
-            sb.append("<td><input type='checkbox' class='rowchk' value='${childRel.replace("&", "&amp;").replace("'", "&#39;").replace(""", "&quot;").replace("<", "&lt;").replace(">", "&gt;")}'></td>")
+            sb.append("<td><input type='checkbox' class='rowchk' value='${childRel.replace("&", "&amp;").replace("'", "&#39;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;")}'></td>")
             sb.append("<td><div class='file-name'><span class='icon'>$icon</span>")
             if (f.isDirectory) {
                 sb.append("<a href='/?root=$rootKey&path=${url(childRel)}'>$name/</a>")
